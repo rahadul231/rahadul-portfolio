@@ -2,6 +2,9 @@
 <html lang="en">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>CV | Md. Rahadul Islam</title><link rel="icon" href="./favicon.png"><style>
 *{box-sizing:border-box}body{margin:0;background:#eaf0f6;color:#16283d;font:16px/1.55 system-ui,sans-serif}main{max-width:850px;margin:28px auto;background:white;padding:clamp(22px,5vw,48px);border:1px solid #cdd8e4}h1{font-size:clamp(1.9rem,5vw,2.8rem);line-height:1.12;margin:0 0 8px}h2{font-size:1.03rem;color:#234b70;text-transform:uppercase;letter-spacing:.06em;border-bottom:1px solid #cdd8e4;padding-bottom:6px;margin:24px 0 10px}p{margin:6px 0}ul{margin:6px 0;padding-left:21px}a{color:#215b8b;overflow-wrap:anywhere}nav{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 24px}button{font:inherit;padding:7px 12px;cursor:pointer;border:1px solid #234b70;background:white;color:#234b70;border-radius:5px}small{color:#526579}@media print{body{background:white;font-size:11pt}main{border:0;margin:0;padding:0;max-width:none}nav{display:none}h2{break-after:avoid}li{break-inside:avoid}@page{margin:16mm}}
+
+/* Week 6: mobile CV spacing and visible keyboard focus. */
+@media screen { main { width:calc(100% - 24px); } nav { align-items:center; } nav a,nav button { min-height:44px; display:inline-flex; align-items:center; } a:focus-visible,button:focus-visible{outline:3px solid #215b8b;outline-offset:3px} } @media screen and (max-width:480px){main{margin:12px auto;padding:20px 16px}nav{gap:8px}h2{overflow-wrap:anywhere}}
 </style></head>
 <body><main>
 <nav aria-label="CV actions"><a href="./index.html">← Portfolio</a><button type="button" onclick="window.print()">Print / Save PDF</button></nav>
