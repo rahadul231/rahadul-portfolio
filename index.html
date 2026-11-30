@@ -44,6 +44,13 @@
     a:focus-visible { outline:3px solid #b9dafb; outline-offset:3px; border-radius:4px; }
     .hero .eyebrow, .meta { font-size:.9rem; }
     @media(max-width:480px) { .links { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); } .links a { padding:9px 8px; } main { width:calc(100% - 32px); } }
+    /* Week 6 peer critique: concise project context, preserving mobile layout. */
+    .project-list { display:grid; gap:12px; }
+    .project { min-width:0; padding:14px 16px; border:1px solid #38516C; background:var(--card); border-radius:10px; }
+    .project h3 { margin:0; font-size:1.05rem; line-height:1.5; }
+    .project p { font-size:.95rem; line-height:1.65; margin:0 0 4px; }
+    .role { color:var(--text); font-weight:600; margin:0 0 12px; }
+    .skills { color:#D7E0EB; }
 </style>
 </head>
 <body>
@@ -53,6 +60,7 @@
       <div class="hero-copy">
         <p class="eyebrow">AI / Machine Learning Portfolio</p>
         <h1>Md. Rahadul Islam</h1>
+        <p class="role">CSE student · Machine learning intern</p>
         <p class="claim">I develop my AI/ML skills through real datasets, research decisions, and experiments.</p>
       </div>
     </header>
@@ -62,8 +70,15 @@
       <a href="./cv.html">View CV</a>
       <a href="./booking.html">Request a meeting</a>
     </nav>
-    <section><h2>About me</h2><p>I study Computer Science and Engineering at Presidency University in Bangladesh, with interests in machine learning, robotics and automation.</p></section>
-    <section><h2>Selected projects</h2><p><a href="https://github.com/rahadul231/Fake-News-Detection-in-English-and-Bangla">English and Bangla fake news detection</a></p><p><a href="https://github.com/rahadul231/Heart-Disease-Prediction-Using-Machine-Learning-Algorithms">Heart disease prediction using machine learning</a></p><p><a href="https://github.com/rahadul231/flyrank-ml-internship-starter">FlyRank machine learning internship</a></p><p><a href="https://www.kaggle.com/code/rahadul231/sustainable-intelligence">Sustainable Intelligence — Kaggle notebook</a></p></section>
+    <section><h2>About me</h2><p>I study Computer Science and Engineering at Presidency University in Bangladesh, with interests in machine learning, robotics and automation. My current work includes bilingual news classification, health-data prediction and content opportunity ranking through the FlyRank internship.</p><p class="skills"><strong>Technical focus:</strong> Python, data preprocessing, classification, model evaluation and ranking.</p></section>
+    <section><h2>Selected projects</h2>
+      <div class="project-list">
+        <article class="project"><h3><a href="https://github.com/rahadul231/Fake-News-Detection-in-English-and-Bangla">English and Bangla fake news detection</a></h3><p>A bilingual text-classification research project exploring how machine learning can distinguish real and fake news. Includes dataset preparation and model evaluation work.</p></article>
+        <article class="project"><h3><a href="https://github.com/rahadul231/Heart-Disease-Prediction-Using-Machine-Learning-Algorithms">Heart disease prediction using machine learning</a></h3><p>An educational classification project exploring cardiovascular data and comparing machine learning algorithms. It is not a clinical diagnostic tool.</p></article>
+        <article class="project"><h3><a href="https://github.com/rahadul231/flyrank-ml-internship-starter">FlyRank machine learning internship</a></h3><p>Content opportunity scoring: building an explainable baseline, ranking pages for human review and evaluating learned models against that baseline.</p></article>
+        <article class="project"><h3><a href="https://www.kaggle.com/code/rahadul231/sustainable-intelligence">Sustainable Intelligence — Kaggle notebook</a></h3><p>An AI sustainability notebook exploring the carbon cost of AI systems. Open the notebook to explore the work on Kaggle.</p></article>
+      </div>
+    </section>
     <section><h2>Posts and capstone</h2><p>Future research notes, case studies and capstone updates will appear here.</p></section>
     <hr class="rule">
     <p class="meta">Portfolio in progress · Projects and case studies coming soon</p>
