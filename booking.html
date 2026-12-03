@@ -4,18 +4,37 @@
 
 /* Week 6: larger controls and safe mobile layout. */
 main,form { min-width:0; overflow-wrap:anywhere; } input,textarea { font-size:16px; min-height:48px; } button { min-height:48px; max-width:100%; } main > a { display:inline-flex; min-height:44px; align-items:center; } @media(max-width:480px){main{margin:24px auto}button{width:100%}input[type=date],input[type=time]{appearance:none;max-width:100%}}
-</style></head><body><main><a href="./index.html">← Back to portfolio</a><h1>Request a meeting</h1><p>Interested in research, AI/ML projects, internships or collaboration? Suggest a time for a short conversation.</p><form id="request"><label for="name">Your name</label><input id="name" required maxlength="80" autocomplete="name"><label for="date">Preferred date (Bangladesh time)</label><input id="date" type="date" required><label for="time">Preferred time (UTC+6)</label><input id="time" type="time" required><label for="topic">Meeting topic</label><textarea id="topic" rows="3" required maxlength="500"></textarea><button type="submit">Continue to WhatsApp</button><p class="note">This opens a WhatsApp message for you to review and send. Your meeting is not confirmed until I reply. No information is stored by this website.</p></form><p class="note">Alternatively, <a href="https://wa.me/8801883370975?text=Hello%2C%20I%20would%20like%20to%20request%20a%20meeting.">message me directly on WhatsApp</a>.</p></main>
+</style><meta name="description" content="Request a meeting about AI, machine learning, research or collaboration through WhatsApp.">
+<link rel="canonical" href="https://rahadul231.github.io/rahadul-portfolio/booking.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Request a meeting | Md. Rahadul Islam">
+<meta property="og:description" content="Request a meeting about AI, machine learning, research or collaboration through WhatsApp.">
+<meta property="og:url" content="https://rahadul231.github.io/rahadul-portfolio/booking.html">
+<meta property="og:image" content="https://rahadul231.github.io/rahadul-portfolio/favicon.png">
+<meta name="twitter:card" content="summary">
+</head><body><main><a href="./index.html">← Back to portfolio</a><h1>Request a meeting</h1><p>Interested in research, AI/ML projects, internships or collaboration? Suggest a time for a short conversation.</p><form id="request"><label for="name">Your name</label><input id="name" required maxlength="80" autocomplete="name"><label for="date">Preferred date (Bangladesh time)</label><input id="date" type="date" required><label for="time">Preferred time (UTC+6)</label><input id="time" type="time" required><label for="topic">Meeting topic</label><textarea id="topic" rows="3" required maxlength="500"></textarea><button type="submit" disabled>Continue to WhatsApp</button><p class="note">This opens a WhatsApp message for you to review and send. Your meeting is not confirmed until I reply. No information is stored by this website.</p><p id="status" role="status" aria-live="polite"></p><noscript>JavaScript is required for the form. Use the direct WhatsApp link below instead.</noscript></form><p class="note">Alternatively, <a href="https://wa.me/8801883370975?text=Hello%2C%20I%20would%20like%20to%20request%20a%20meeting.">message me directly on WhatsApp</a>.</p></main>
 <script>
 const form=document.getElementById('request');
-form.addEventListener('submit', function(event){
+const button=form.querySelector('button');
+const status=document.getElementById('status');
+let busy=false;
+function reset(){busy=false;button.disabled=false;}
+reset();
+window.addEventListener('pageshow',reset);
+form.addEventListener('submit',function(event){
  event.preventDefault();
+ if(busy)return;
  const name=document.getElementById('name').value.trim();
  const date=document.getElementById('date').value;
  const time=document.getElementById('time').value;
  const topic=document.getElementById('topic').value.trim();
- if(!name||!topic){alert('Please enter your name and meeting topic.');return;}
- if(new Date(date+'T'+time+':00+06:00').getTime()<=Date.now()){alert('Please select a future date and time in Bangladesh.');return;}
+ if(!name||name.length>80||!/[\p{L}]/u.test(name)||topic.length<5||topic.length>500||!/[\p{L}\p{N}]/u.test(topic)){status.textContent='Enter a valid name and a meaningful topic (at least 5 characters).';return;}
+ const timestamp=Date.parse(date+'T'+time+':00+06:00');
+ if(!Number.isFinite(timestamp)||timestamp<=Date.now()){status.textContent='Choose a valid future date and time in Bangladesh.';return;}
+ busy=true;button.disabled=true;
+ status.textContent='Opening WhatsApp. Review and send your request there.';
  const message='Hello Rahadul, I would like to request a meeting.\nName: '+name+'\nPreferred date: '+date+'\nPreferred time: '+time+' (Bangladesh, UTC+6)\nTopic: '+topic+'\nPlease let me know if you are available.';
  window.location.href='https://wa.me/8801883370975?text='+encodeURIComponent(message);
+ setTimeout(reset,2500);
 });
 </script></body></html>
