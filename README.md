@@ -42,7 +42,7 @@ Search for the uppercase section comments or the exact section IDs below. Use th
 | Education | `education` | Edit or duplicate an `article` with class `timeline-item`; keep degree, institution, dates and grade together. |
 | Internships & training | `internships` | Edit the `timeline-item` title, organization, description, list of duties, and date/completion status. |
 | Research | `research` | Edit or duplicate a `feature-card`, including the research title, summary and repository `href`. |
-| Projects | `projects` | Duplicate one `project-card` article; use a unique displayed project number and correct GitHub/Kaggle URLs. |
+| Projects | `projects` | Duplicate one `project-card` article and update the title, description and GitHub/Kaggle URLs. |
 | Skills | `skills` | Edit the `tag` spans in the appropriate `feature-card`. |
 | Achievements | `achievements` | Duplicate a timeline entry and add the verified contest title, result, organization and date. |
 | Leadership | `leadership` | Update roles, organizations and date ranges in the leadership or activity timeline. |
@@ -59,7 +59,6 @@ Copy an existing project card inside the `project-grid` element. The template be
 <!-- PROJECT CARD — New project. -->
 <article class="project-card">
     <div class="card-top">
-        <span class="project-index">05</span>
         <span class="tag">Machine Learning</span>
     </div>
     <h3><a href="https://github.com/YOUR-USERNAME/YOUR-REPO">Project title</a></h3>
@@ -88,7 +87,7 @@ Duplicate an existing certificate card in the `certificate-grid` element:
 </article>
 ```
 
-Valid `data-category` values are `Awards`, `Training`, `Participation` and `Volunteering`. The visible category tag should match. The filter script recomputes the visible count when a filter is clicked; also update the initial text in `#certificate-count` and the certificate section's introductory total. Dates not stated in a certificate are omitted. Add only verified credentials; avoid uploading original scans containing personal identifiers or family information.
+Valid `data-category` values are `Awards`, `Training`, `Participation` and `Volunteering`. The visible category tag should match. The filter script recomputes the visible count when a filter is clicked; also update the initial text in `#certificate-count`. Dates not stated in a certificate are omitted. Add only verified credentials; avoid uploading original scans containing personal identifiers or family information.
 
 ## 4. Update the CV (`cv.html`)
 
