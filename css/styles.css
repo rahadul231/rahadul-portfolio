@@ -106,3 +106,8 @@
 .booking-page #copy-status:not(:empty){margin-top:.7rem}
 @keyframes method-popup-in{from{opacity:0;transform:translateY(4px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
 @media(prefers-reduced-motion:reduce){.booking-page .method-popup{animation:none}.booking-page .method-option{transition:none}}
+
+/* Keep the full portfolio name on one line, at the standard heading color. */
+.hero #about-title{color:var(--heading);white-space:nowrap;font-size:clamp(1.1rem,9vw,5.2rem)}
+@media(min-width:992px){.hero #about-title{font-size:clamp(1.1rem,calc(10.5vw - 2.84rem),5.2rem)}}
+@supports(font-size:1cqi){.hero .resume-section-content{container-type:inline-size}.hero #about-title{font-size:clamp(1.1rem,10.5cqi,5.2rem)}}
