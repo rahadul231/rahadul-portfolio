@@ -78,26 +78,31 @@
 @media(prefers-reduced-motion:reduce){.theme-switch .switch-track,.theme-switch .switch-thumb,.theme-switch svg{transition:none}}
 @media print{.theme-toggle.theme-switch,#sideNav .theme-toggle.theme-switch,.subpage .theme-toggle.theme-switch{display:none!important}}
 
-/* Meeting request channel picker */
-.booking-page .contact-methods[hidden]{display:none!important}
-.booking-page .contact-methods{border:1px solid var(--border);border-radius:14px;background:var(--panel);padding:clamp(1rem,4vw,2rem);margin:1.5rem 0;box-shadow:var(--shadow)}
-.booking-page .contact-methods h2{font-size:1.4rem;margin-bottom:.35rem}
-.booking-page .contact-methods h2:focus{outline:none}
-.method-list{list-style:none;padding:0;margin:1.2rem 0;display:grid;gap:10px}
-.contact-method{display:flex;align-items:center;gap:14px;padding:13px 15px;border:1px solid var(--border);border-radius:10px;background:var(--bg);color:var(--heading);text-decoration:none;transition:border-color .18s,transform .18s,background .18s}
-.contact-method:hover{border-color:var(--accent);color:var(--heading);transform:translateY(-2px)}
-.method-icon{height:42px;width:42px;flex:0 0 42px;border-radius:9px;display:grid;place-items:center;color:#fff}
-.method-icon svg{height:23px;width:23px}
-.method-linkedin .method-icon{background:#0A66C2}
-.method-gmail .method-icon{background:#C73329}
-.method-twitter .method-icon{background:#111827;border:1px solid #475569}
-.method-whatsapp .method-icon{background:#12834C}
-.method-label{display:grid;flex:1;min-width:0;line-height:1.45}
-.method-label strong{font-size:1rem}
-.method-label small{color:var(--muted);font-size:.82rem}
-.method-arrow{color:var(--accent);font-size:1.25rem}
-.request-preview{border-top:1px solid var(--border);padding-top:12px}
-.request-preview summary{cursor:pointer;font-weight:600;color:var(--accent);font-size:.9rem}
-.request-preview textarea{margin:10px 0;font-size:.85rem;white-space:pre-wrap}
-#copy-status:not(:empty){margin-top:.7rem}
-@media(prefers-reduced-motion:reduce){.contact-method{transition:none}.contact-method:hover{transform:none}}
+/* Meeting booking: compact vertical contact-method popup */
+.booking-page .booking-actions{position:relative;display:table;max-width:100%;margin:16px 0 8px;z-index:2}
+.booking-page .booking-actions button{margin:0}
+.booking-page .booking-actions [hidden],.booking-page .request-preview[hidden]{display:none!important}
+.booking-page #booking-continue{display:inline-flex;align-items:center;gap:10px;min-height:44px}
+.booking-page #booking-continue[aria-expanded=true]{box-shadow:0 0 0 3px var(--border)}
+.booking-page .method-popup{position:absolute;z-index:10;bottom:calc(100% + 10px);left:0;width:min(230px,calc(100vw - 56px));max-height:min(260px,55vh);overflow:auto;padding:6px;list-style:none;margin:0;background:var(--panel);border:1px solid var(--border);border-radius:13px;box-shadow:0 8px 30px #0004;animation:method-popup-in .16s ease-out}
+.booking-page .method-popup[data-placement=below]{top:calc(100% + 10px);bottom:auto}
+.booking-page .method-popup li+li{margin-top:3px}
+.booking-page .method-popup .method-option{display:flex;align-items:center;gap:11px;width:100%;min-height:48px;text-align:left;padding:7px 10px;border:1px solid transparent;border-radius:8px;background:transparent;color:var(--heading);font-size:.93rem;font-weight:600;transition:background .15s,border-color .15s}
+.booking-page .method-popup .method-option:hover,.booking-page .method-popup .method-option[aria-pressed=true]{background:var(--bg);border-color:var(--border)}
+.booking-page .method-popup .method-option:focus-visible{outline-offset:-2px}
+.booking-page .method-icon{width:32px;height:32px;flex:0 0 32px;border-radius:50%;display:grid;place-items:center;color:#fff}
+.booking-page .method-icon svg{width:18px;height:18px}
+.booking-page .method-linkedin .method-icon{background:#0A66C2}
+.booking-page .method-gmail .method-icon{background:#C73329}
+.booking-page .method-twitter .method-icon{background:#111827;border:1px solid #475569}
+.booking-page .method-whatsapp .method-icon{background:#12834C}
+.booking-page .selected-method{display:flex;align-items:stretch;max-width:100%;border:1px solid var(--accent);border-radius:9px;overflow:visible;background:var(--bg)}
+.booking-page .booking-send{display:flex;align-items:center;gap:9px;padding:7px 12px;min-height:44px;border-radius:8px 0 0 8px;text-decoration:none;color:var(--heading);font-size:.9rem;font-weight:700}
+.booking-page .booking-send:hover,.booking-page .change-method:hover{background:var(--sidebar);color:var(--accent)}
+.booking-page .change-method{display:grid;place-items:center;min-width:42px;min-height:44px;padding:0;border:0;border-left:1px solid var(--border);border-radius:0 8px 8px 0;color:var(--accent);background:transparent}
+.booking-page .request-preview{border:1px solid var(--border);padding:12px 15px;border-radius:10px;margin-top:1rem;background:var(--panel)}
+.booking-page .request-preview summary{cursor:pointer;font-weight:600;color:var(--accent);font-size:.9rem}
+.booking-page .request-preview textarea{margin:10px 0;font-size:.85rem;white-space:pre-wrap}
+.booking-page #copy-status:not(:empty){margin-top:.7rem}
+@keyframes method-popup-in{from{opacity:0;transform:translateY(4px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(prefers-reduced-motion:reduce){.booking-page .method-popup{animation:none}.booking-page .method-option{transition:none}}
