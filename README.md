@@ -5,7 +5,7 @@ Responsive dark/light AI and machine learning portfolio, based on the Start Boot
 ## Pages
 - `index.html` — portfolio and section navigation
 - `cv.html` — printable public CV
-- `booking.html` — WhatsApp meeting request; no server-side storage
+- `booking.html` — Meeting requests via LinkedIn, Gmail, X or WhatsApp; no server-side storage
 
 ## Design
 Dark: sidebar #0B1120, main #0A192F, accent #60A5FA. Light theme is selectable and persisted in local storage. Inter and Manrope fonts. Bootstrap 5.2.3 via CDN; local custom CSS and JS. No build step.

@@ -77,3 +77,27 @@
 @media(max-width:359px){#sideNav .theme-switch.mobile-theme{--switch-w:56px;--switch-h:28px;--thumb-w:31px}#sideNav .mobile-nav-actions{gap:5px}}
 @media(prefers-reduced-motion:reduce){.theme-switch .switch-track,.theme-switch .switch-thumb,.theme-switch svg{transition:none}}
 @media print{.theme-toggle.theme-switch,#sideNav .theme-toggle.theme-switch,.subpage .theme-toggle.theme-switch{display:none!important}}
+
+/* Meeting request channel picker */
+.booking-page .contact-methods[hidden]{display:none!important}
+.booking-page .contact-methods{border:1px solid var(--border);border-radius:14px;background:var(--panel);padding:clamp(1rem,4vw,2rem);margin:1.5rem 0;box-shadow:var(--shadow)}
+.booking-page .contact-methods h2{font-size:1.4rem;margin-bottom:.35rem}
+.booking-page .contact-methods h2:focus{outline:none}
+.method-list{list-style:none;padding:0;margin:1.2rem 0;display:grid;gap:10px}
+.contact-method{display:flex;align-items:center;gap:14px;padding:13px 15px;border:1px solid var(--border);border-radius:10px;background:var(--bg);color:var(--heading);text-decoration:none;transition:border-color .18s,transform .18s,background .18s}
+.contact-method:hover{border-color:var(--accent);color:var(--heading);transform:translateY(-2px)}
+.method-icon{height:42px;width:42px;flex:0 0 42px;border-radius:9px;display:grid;place-items:center;color:#fff}
+.method-icon svg{height:23px;width:23px}
+.method-linkedin .method-icon{background:#0A66C2}
+.method-gmail .method-icon{background:#C73329}
+.method-twitter .method-icon{background:#111827;border:1px solid #475569}
+.method-whatsapp .method-icon{background:#12834C}
+.method-label{display:grid;flex:1;min-width:0;line-height:1.45}
+.method-label strong{font-size:1rem}
+.method-label small{color:var(--muted);font-size:.82rem}
+.method-arrow{color:var(--accent);font-size:1.25rem}
+.request-preview{border-top:1px solid var(--border);padding-top:12px}
+.request-preview summary{cursor:pointer;font-weight:600;color:var(--accent);font-size:.9rem}
+.request-preview textarea{margin:10px 0;font-size:.85rem;white-space:pre-wrap}
+#copy-status:not(:empty){margin-top:.7rem}
+@media(prefers-reduced-motion:reduce){.contact-method{transition:none}.contact-method:hover{transform:none}}
