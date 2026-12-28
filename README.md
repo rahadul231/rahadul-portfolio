@@ -141,11 +141,11 @@ The current analytics consent mechanism is in `js/scripts.js`; the measurement I
 
 The homepage uses a descriptive title and description containing the full name and the actual academic focus. Each public page has its own canonical URL and social preview metadata. The homepage includes `ProfilePage` / `Person` structured data in its head, based only on the visible biography and public profile links.
 
-- Keep the title, description, visible biography, and structured profile data accurate and consistent whenever your education or professional links change.
-- Edit `sitemap.xml` if you add or remove a public page. Include the preferred absolute URL for each page, consistent with its canonical link.
+- Keep the title, description, visible biography, and structured profile data accurate and consistent whenever your education or professional links change. If you replace either portrait, update its image URL and dimensions in the Open Graph metadata, JSON-LD and image sitemap as appropriate. The preview directives allow larger search images and unrestricted text snippets; search engines decide what to display.
+- Edit `sitemap.xml` if you add or remove a public page. Include the preferred absolute URL for each page, consistent with its canonical link. The homepage and CV entries also list the visible portrait in the image-sitemap namespace.
 - In [Google Search Console](https://search.google.com/search-console), select the URL-prefix property `https://rahadul231.github.io/rahadul-portfolio/`, open **Sitemaps**, and submit `sitemap.xml`.
 - Use **URL inspection** to inspect the homepage and CV and request indexing after important updates. The existing Google verification file should not be removed.
-- Check **Performance** (query impressions, clicks and average position) and **Page indexing**. Indexing and ranking are not guaranteed by submitting a sitemap or adding structured data.
+- Check **Performance** (query impressions, clicks and average position) and **Page indexing**. Indexing, ranking, thumbnails and inclusion in AI Overviews are not guaranteed. Google does not require special AI markup; use accurate, crawlable content and keep your Search Console search-appearance settings up to date.
 - This is a GitHub Pages project site under `/rahadul-portfolio/`; a crawler's `robots.txt` belongs at the host root, not the project subdirectory. Do not add a project-level file expecting it to control crawling.
 - Use this permanent portfolio URL in your LinkedIn and GitHub profile website fields and other relevant profiles. Retire any duplicate demo website when you no longer need it.
 

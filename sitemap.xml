@@ -1,10 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
     <url>
         <loc>https://rahadul231.github.io/rahadul-portfolio/</loc>
+        <image:image>
+            <image:loc>https://rahadul231.github.io/rahadul-portfolio/profile-portrait.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://rahadul231.github.io/rahadul-portfolio/cv.html</loc>
+        <image:image>
+            <image:loc>https://rahadul231.github.io/rahadul-portfolio/cv-portrait.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://rahadul231.github.io/rahadul-portfolio/booking.html</loc>
