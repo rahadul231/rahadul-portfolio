@@ -28,7 +28,8 @@ The HTML comments (`<!-- ... -->`), CSS comments (`/* ... */`) and JavaScript co
 | [`js/booking.js`](js/booking.js) | Meeting validation, platform links, selector and message preparation |
 | [`profile-portrait.webp`](profile-portrait.webp) | Main profile image |
 | [`cv-portrait.webp`](cv-portrait.webp) | CV image, including print output |
-| [`favicon.png`](favicon.png) | Browser tab icon and social preview image |
+| [`favicon.png`](favicon.png) | Browser tab icon |
+| [`sitemap.xml`](sitemap.xml) | Public canonical page URLs for search engine discovery |
 
 Keep `.nojekyll`, `googlece88e1be3430942d.html` (Google Search Console verification) and `LICENSE-TEMPLATE` intact.
 
@@ -126,7 +127,7 @@ To change a photo while keeping the current design, upload a replacement image u
 
 ## 7. Optional Google Analytics and privacy
 
-The current analytics consent mechanism is in `js/scripts.js`; the measurement ID is the `id` constant in the analytics section. The homepage and CV have consent controls. Analytics is loaded only after an affirmative choice; visitors can decline or withdraw consent. The booking page has no analytics consent controls and sends no meeting form data to this tag. Keep the consent buttons, checks and storage keys intact. Do not add analytics scripts that bypass consent.
+The current analytics consent mechanism is in `js/scripts.js`; the measurement ID is the `id` constant in the analytics section. The homepage and CV have a collapsible privacy preferences section. Analytics is loaded only after an affirmative choice; visitors can decline or withdraw consent. The current selection is disabled, and script-loading errors are reported without claiming that visits were recorded. The booking page has no analytics consent controls and sends no meeting form data to this tag. Keep the consent buttons, checks and storage keys intact. Do not add analytics scripts that bypass consent.
 
 ## 8. Preview, deploy and recover changes
 
@@ -135,6 +136,20 @@ The current analytics consent mechanism is in `js/scripts.js`; the measurement I
 - **Cache:** refresh the browser if an update is not immediately visible. After changing CSS or JavaScript behavior, update the corresponding `?v=...` query in each page that loads the changed asset (or add a version query to unversioned assets).
 - **Check before publishing:** verify mobile/desktop name and navigation, both themes, project links, certificate filters/count, CV print preview, meeting method selection, and analytics privacy controls. Avoid sending a real test meeting request.
 - **Backup/rollback:** the repository's commit history preserves earlier versions. A backup branch, `backup-before-portfolio-migration-2026-12-28`, also preserves the original pre-migration site. To undo a specific change, restore the affected file from an earlier commit or revert the commit; avoid force-pushing over `main`.
+
+## 9. Search engine optimization and Google Search Console
+
+The homepage uses a descriptive title and description containing the full name and the actual academic focus. Each public page has its own canonical URL and social preview metadata. The homepage includes `ProfilePage` / `Person` structured data in its head, based only on the visible biography and public profile links.
+
+- Keep the title, description, visible biography, and structured profile data accurate and consistent whenever your education or professional links change.
+- Edit `sitemap.xml` if you add or remove a public page. Include the preferred absolute URL for each page, consistent with its canonical link.
+- In [Google Search Console](https://search.google.com/search-console), select the URL-prefix property `https://rahadul231.github.io/rahadul-portfolio/`, open **Sitemaps**, and submit `sitemap.xml`.
+- Use **URL inspection** to inspect the homepage and CV and request indexing after important updates. The existing Google verification file should not be removed.
+- Check **Performance** (query impressions, clicks and average position) and **Page indexing**. Indexing and ranking are not guaranteed by submitting a sitemap or adding structured data.
+- This is a GitHub Pages project site under `/rahadul-portfolio/`; a crawler's `robots.txt` belongs at the host root, not the project subdirectory. Do not add a project-level file expecting it to control crawling.
+- Use this permanent portfolio URL in your LinkedIn and GitHub profile website fields and other relevant profiles. Retire any duplicate demo website when you no longer need it.
+
+For guidance, see [Google Search Central's SEO starter guide](https://developers.google.com/search/docs/fundamentals/seo-starter-guide) and [sitemap documentation](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap).
 
 ## Attribution
 

@@ -83,6 +83,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const id = 'G-PZPL67SBPR';
     const key = 'portfolio-analytics-consent';
     let loaded = false, choice = null;
+    let tagState = 'idle';
 
     /** Read the visitor's saved consent, with an in-memory fallback. */
     function get() {
@@ -106,6 +107,7 @@ document.addEventListener('DOMContentLoaded', () => {
         window['ga-disable-' + id] = false;
         if (loaded) return;
         loaded = true;
+        tagState = 'loading';
         window.dataLayer = window.dataLayer || [];
         window.gtag = function () {
             window.dataLayer.push(arguments);
@@ -120,6 +122,15 @@ document.addEventListener('DOMContentLoaded', () => {
         const s = document.createElement('script');
         s.async = true;
         s.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
+        // Loading a script is not proof that Google receives visit data.
+        s.addEventListener('load', () => {
+            tagState = 'loaded';
+            refresh();
+        });
+        s.addEventListener('error', () => {
+            tagState = 'error';
+            refresh();
+        });
         document.head.appendChild(s);
     }
 
@@ -131,7 +142,31 @@ document.addEventListener('DOMContentLoaded', () => {
     function refresh() {
         if (!note) return;
         const v = get();
-        note.textContent = v === 'yes' ? 'Analytics enabled. You may withdraw consent below.' : v === 'no' ? 'Analytics declined.' : 'Optional analytics helps measure visits. Google Analytics uses cookies and receives usage and device information. No meeting form data is collected by this tag.';
+        if (v === 'yes') {
+            if (tagState === 'error') {
+                note.textContent = 'Analytics allowed, but the Google Analytics script could not load in this browser. You can withdraw consent.';
+            } else if (tagState === 'loading') {
+                note.textContent = 'Analytics allowed. Loading Google Analytics.';
+            } else {
+                note.textContent = 'Analytics allowed. You can withdraw consent below.';
+            }
+        } else if (v === 'no') {
+            note.textContent = 'Analytics declined. You can change your choice at any time.';
+        } else {
+            note.textContent = 'Google Analytics is off unless you allow it. Google may use cookies and receive usage and device information. Meeting form data is not collected by this tag.';
+        }
+
+        // Make the saved choice clear; only the alternative action remains available.
+        if (accept) {
+            accept.disabled = v === 'yes';
+            accept.setAttribute('aria-pressed', String(v === 'yes'));
+            accept.textContent = v === 'yes' ? 'Analytics allowed' : 'Allow analytics';
+        }
+        if (decline) {
+            decline.disabled = v === 'no';
+            decline.setAttribute('aria-pressed', String(v === 'no'));
+            decline.textContent = v === 'yes' ? 'Withdraw consent' : v === 'no' ? 'Analytics declined' : 'Decline analytics';
+        }
     }
 
     accept?.addEventListener('click', () => {

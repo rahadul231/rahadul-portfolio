@@ -513,14 +513,54 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible 
 
 .privacy {
     border-top: 1px solid var(--border);
-    margin: 1.4rem 0;
-    padding-top: 1rem;
+    margin: .9rem 0;
+    padding-top: .6rem;
     font-size: .85rem;
 }
 
-.privacy h2 {
-    font-size: 1rem;
-    margin-bottom: .5rem;
+/* Collapsible privacy preferences: closed by default to keep the footer compact. */
+.privacy summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    list-style: none;
+    cursor: pointer;
+    color: var(--accent);
+    font-size: .88rem;
+    font-weight: 600;
+    min-height: 36px;
+}
+.privacy summary::-webkit-details-marker {
+    display: none;
+}
+.privacy summary::after {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: rotate(45deg);
+    flex: 0 0 8px;
+    margin-right: 4px;
+}
+.privacy details[open] summary::after {
+    transform: rotate(225deg);
+}
+.privacy summary:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 4px;
+    border-radius: 4px;
+}
+.privacy #analytics-note {
+    margin: .75rem 0 .5rem;
+}
+.privacy .btn-secondary:disabled {
+    opacity: .65;
+    cursor: default;
+    color: var(--muted);
+    border-color: var(--border);
+    background: transparent;
 }
 
 .privacy .actions {
