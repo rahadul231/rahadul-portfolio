@@ -988,9 +988,10 @@ textarea {
         margin: 0 0 .7mm;
         break-inside: avoid;
     }
-    .cv-page a {
-        color: #111!important;
-        text-decoration: none;
+    .cv-page main a[href] {
+        color: #174a80!important;
+        text-decoration: underline!important;
+        text-underline-offset: 1pt;
         overflow-wrap: anywhere;
     }
     .cv-page .subpage-top,.cv-page .privacy,.cv-page .theme-toggle {
