@@ -18,7 +18,7 @@
     --border: #233C57;
     --on-accent: #0B1120;
     --shadow: 0 12px 30px #0002;
-    --nav-width: 17rem;
+    --nav-width: clamp(17rem, 18.6vw, 27rem);
 }
 
 /* Light theme overrides — same variables, different palette. */
@@ -713,8 +713,8 @@ textarea {
         white-space: normal;
     }
     .img-profile {
-        width: 145px;
-        height: 145px;
+        width: clamp(145px, 9.9vw, 210px);
+        height: clamp(145px, 9.9vw, 210px);
         border: 6px solid var(--border);
         outline: 1px solid var(--accent);
         margin-bottom: 8px;
