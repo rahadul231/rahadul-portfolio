@@ -1654,3 +1654,27 @@ html.certificate-dialog-open {
 .certificate-dialog-footer [hidden] {
     display: none !important;
 }
+
+/* Mobile portrait: feature the existing photo in the About section, not in the sticky navigation. */
+.hero-profile {
+    display: none;
+}
+@media screen and (max-width: 991.98px) {
+    .portfolio #sideNav .img-profile {
+        display: none;
+    }
+    .portfolio .hero {
+        padding-top: clamp(1.75rem, 5vw, 3rem);
+    }
+    .portfolio .hero-profile {
+        display: block;
+        width: clamp(152px, 46vw, 208px);
+        max-width: 100%;
+        height: auto;
+        aspect-ratio: 1;
+        object-fit: cover;
+        border-radius: 50%;
+        border: 3px solid var(--accent);
+        margin: 0 auto 1.6rem;
+    }
+}
