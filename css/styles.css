@@ -720,12 +720,12 @@ textarea {
         margin-bottom: 8px;
     }
     .brand-name {
-        font-size: 1.05rem;
+        font-size: clamp(1.05rem, 1.15vw, 1.52rem);
     }
     .brand-role {
         display: block;
         color: var(--muted);
-        font-size: .65rem;
+        font-size: clamp(.65rem, .71vw, .94rem);
         letter-spacing: .12em;
     }
     .navbar-toggler {
@@ -743,6 +743,7 @@ textarea {
     }
     .nav-link {
         text-align: center;
+        font-size: clamp(.83rem, .91vw, 1.20rem);
         padding: 5px 12px;
     }
     .nav-bottom {
@@ -764,7 +765,14 @@ textarea {
     .navbar-brand {
         margin-bottom: 8px;
     }
+    .brand-name {
+        font-size: 1.05rem;
+    }
+    .brand-role {
+        font-size: .65rem;
+    }
     .nav-link {
+        font-size: .83rem;
         padding: 3px 10px;
     }
     .nav-bottom {
