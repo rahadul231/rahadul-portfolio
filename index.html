@@ -31,9 +31,9 @@
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
-        <link href="./css/styles.css?v=20270101-3" rel="stylesheet">
+        <link href="./css/styles.css?v=20270101-5" rel="stylesheet">
         <script defer src="./js/scripts.js?v=20261228-4"></script>
-        <script defer src="./js/certificates.js?v=20270101-3"></script>
+        <script defer src="./js/certificates.js?v=20270101-5"></script>
         <!-- Profile structured data: keep these facts and profile links aligned with the visible About section. -->
         <script type="application/ld+json">
             {
@@ -186,7 +186,7 @@
                                     <li>Worked on the content ranking capstone and built the FlyRank Assignment Review Coach (FL-06/FL-07).</li>
                                 </ul>
                                 <p><a class="project-link" href="https://github.com/rahadul231/flyrank-ml-internship-starter">View internship repository ↗</a></p>
-                                <p class="certificate-jump"><a class="project-link" href="#cert-flyrank-ml">See Machine Learning certificate ↗</a> <span aria-hidden="true">·</span> <a class="project-link" href="#cert-flyrank-ai">See AI Fluency certificate ↗</a></p>
+                                <p class="certificate-jump"><a class="project-link" href="#cert-flyrank">See certificates ↗</a></p>
                             </div>
                             <span class="date">Completed</span>
                         </article>
@@ -294,7 +294,7 @@
                             <h3><a href="https://github.com/rahadul231/flyrank-ml-internship-starter">FlyRank ML Internship</a></h3>
                             <p>Built and evaluated models to prioritize web pages for content review using client-grouped validation and precision at 50.</p>
                             <a class="project-link" href="https://github.com/rahadul231/flyrank-ml-internship-starter">View on GitHub <span aria-hidden="true">↗</span></a>
-                            <p class="certificate-jump"><a class="project-link" href="#cert-flyrank-ml">See Machine Learning certificate ↗</a> <span aria-hidden="true">·</span> <a class="project-link" href="#cert-flyrank-ai">See AI Fluency certificate ↗</a></p>
+                            <p class="certificate-jump"><a class="project-link" href="#cert-flyrank">See certificates ↗</a></p>
                         </article>
                     </div>
                 </div>
@@ -474,7 +474,7 @@
                         <button type="button" class="certificate-filter" data-filter="Training" aria-pressed="false">Training</button>
                         <button type="button" class="certificate-filter" data-filter="Volunteering" aria-pressed="false">Volunteering</button>
                     </div>
-                    <p id="certificate-count" class="certificate-count" aria-live="polite">13 records</p>
+                    <p id="certificate-count" class="certificate-count" aria-live="polite">12 records</p>
                     <div class="certificate-grid">
 
                         <!-- CERTIFICATE CARD — Ada Lovelace Programming Competition. -->
@@ -527,30 +527,18 @@
                             <a class="btn-secondary certificate-view" href="./assets/certificates/cybersecurity-competition.webp?v=20270101-4" data-certificate-view aria-haspopup="dialog">View Certificate</a>
                         </article>
 
-                        <!-- CERTIFICATE CARD — FlyRank — Machine Learning Internship. -->
-                        <article class="feature-card certificate-card" id="cert-flyrank-ml" data-category="Training">
+                        <!-- CERTIFICATE CARD — FlyRank internship (two certificates). -->
+                        <article class="feature-card certificate-card" id="cert-flyrank" data-category="Training">
                             <div class="card-top">
                                 <span class="tag">Training</span>
                                 <span class="credential-status">Completed</span>
                             </div>
-                            <h3>FlyRank — Machine Learning Internship</h3>
+                            <h3>FlyRank — Machine Learning &amp; AI Fluency Internship</h3>
                             <p class="organization">FlyRank</p>
                             <p class="certificate-date">1 July – 10 December 2026</p>
                             <p>Issued 14 December 2026.</p>
-                            <a class="btn-secondary certificate-view" href="./assets/certificates/flyrank-machine-learning.pdf" data-certificate-view data-certificate-preview="./assets/certificates/flyrank-machine-learning-preview.png" aria-haspopup="dialog">View Certificate</a>
-                        </article>
-
-                        <!-- CERTIFICATE CARD — FlyRank — AI Fluency Internship. -->
-                        <article class="feature-card certificate-card" id="cert-flyrank-ai" data-category="Training">
-                            <div class="card-top">
-                                <span class="tag">Training</span>
-                                <span class="credential-status">Completed</span>
-                            </div>
-                            <h3>FlyRank — AI Fluency Internship</h3>
-                            <p class="organization">FlyRank</p>
-                            <p class="certificate-date">1 July – 10 December 2026</p>
-                            <p>Issued 14 December 2026.</p>
-                            <a class="btn-secondary certificate-view" href="./assets/certificates/flyrank-ai-fluency.pdf" data-certificate-view data-certificate-preview="./assets/certificates/flyrank-ai-fluency-preview.png" aria-haspopup="dialog">View Certificate</a>
+                            <a class="btn-secondary certificate-view" href="./assets/certificates/flyrank-machine-learning.pdf" data-certificate-group aria-haspopup="dialog">View Certificate</a>
+                            <noscript><p><a href="./assets/certificates/flyrank-ai-fluency.pdf">View AI Fluency certificate</a></p></noscript>
                         </article>
 
                         <!-- CERTIFICATE CARD — Engineering Expedition. -->
@@ -689,10 +677,15 @@
                 <button class="certificate-close" id="certificate-close" type="button" aria-label="Close certificate" autofocus>×</button>
             </div>
             <div class="certificate-dialog-body">
+                <div id="certificate-viewer-choices" class="certificate-viewer-choices" hidden>
+                    <a class="btn-secondary certificate-choice" href="./assets/certificates/flyrank-machine-learning.pdf" data-certificate-choice data-certificate-title="FlyRank — Machine Learning Internship" data-certificate-preview="./assets/certificates/flyrank-machine-learning-preview.png">Machine Learning</a>
+                    <a class="btn-secondary certificate-choice" href="./assets/certificates/flyrank-ai-fluency.pdf" data-certificate-choice data-certificate-title="FlyRank — AI Fluency Internship" data-certificate-preview="./assets/certificates/flyrank-ai-fluency-preview.png">AI Fluency</a>
+                </div>
                 <p id="certificate-viewer-status" role="status" aria-live="polite" hidden></p>
                 <img id="certificate-viewer-image" alt="" hidden>
             </div>
             <div class="certificate-dialog-footer" id="certificate-original-footer" hidden>
+                <button class="btn-secondary" id="certificate-choose-again" type="button" hidden>← Back to certificates</button>
                 <a class="btn-secondary" id="certificate-original-pdf" href="#" target="_blank" rel="noopener">Open original PDF ↗</a>
             </div>
         </dialog>

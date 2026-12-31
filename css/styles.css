@@ -1621,3 +1621,28 @@ html.certificate-dialog-open {
 @media print {
     .cv-page #cv-training { border-top: 0 !important; }
 }
+
+/* Grouped FlyRank certificates: choose first, then display the selected original. */
+.certificate-dialog.is-chooser {
+    width: min(94vw, 420px);
+}
+.certificate-viewer-choices {
+    display: grid;
+    width: 100%;
+    gap: 10px;
+    padding: 4px;
+}
+.certificate-viewer-choices .certificate-choice {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    text-align: center;
+}
+.certificate-dialog-footer {
+    flex-wrap: wrap;
+    gap: 8px;
+}
+.certificate-dialog-footer [hidden] {
+    display: none !important;
+}
