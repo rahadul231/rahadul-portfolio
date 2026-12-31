@@ -1606,3 +1606,18 @@ html.certificate-dialog-open {
         padding: 8px;
     }
 }
+
+/* Contact details, certificate jump links and original-PDF viewer. */
+.contact-line { overflow-wrap: anywhere; }
+.certificate-jump { margin-top: .5rem; }
+.certificate-card[id] { scroll-margin-top: 1rem; }
+.certificate-card:target { border-color: var(--accent); }
+.certificate-dialog-footer { display: flex; justify-content: center; padding: 8px 12px 12px; }
+.certificate-dialog-footer[hidden] { display: none !important; }
+.certificate-dialog.has-pdf .certificate-dialog-body img {
+    max-height: calc(100vh - 184px);
+    max-height: calc(100dvh - 184px);
+}
+@media print {
+    .cv-page #cv-training { border-top: 0 !important; }
+}

@@ -8,12 +8,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const cards = [...document.querySelectorAll('.certificate-card')];
     const count = document.getElementById('certificate-count');
 
-    buttons.forEach(button => button.addEventListener('click', () => {
-        const filter = button.dataset.filter;
+    function applyFilter(filter) {
 
         // Set the current filter's visual and accessible pressed state.
         buttons.forEach(b => {
-            const active = b === button;
+            const active = b.dataset.filter === filter;
             b.classList.toggle('active', active);
             b.setAttribute('aria-pressed', String(active));
         });
@@ -26,12 +25,29 @@ document.addEventListener('DOMContentLoaded', () => {
         });
 
         if (count) count.textContent = visible + ' record' + (visible === 1 ? '' : 's');
-    }));
+    }
+
+    buttons.forEach(button => button.addEventListener('click', () => applyFilter(button.dataset.filter)));
+
+    // Reveal the right card even when a different category was selected.
+    function revealTarget(hash, scroll = false) {
+        const target = document.getElementById(hash.slice(1));
+        if (!target?.classList.contains('certificate-card')) return;
+        if (target.hidden) {
+            applyFilter('All');
+            if (scroll) target.scrollIntoView({block: 'start'});
+        }
+    }
+    document.querySelectorAll('a[href^="#cert-"]').forEach(link => {
+        link.addEventListener('click', () => revealTarget(link.hash));
+    });
+    window.addEventListener('hashchange', () => revealTarget(location.hash, true));
+    revealTarget(location.hash, true);
 });
 
 /**
- * Accessible, responsive viewer. Source files are opened directly, without
- * resampling, cropping, or image manipulation; hrefs provide a no-JS fallback.
+ * Accessible, responsive viewer. Original images are displayed unchanged; PDF documents use full-page previews
+ * and a link to the original PDF. Hrefs provide a no-JS fallback.
  */
 document.addEventListener('DOMContentLoaded', () => {
     const viewer = document.getElementById('certificate-dialog');
@@ -41,6 +57,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const image = document.getElementById('certificate-viewer-image');
     const close = document.getElementById('certificate-close');
     const status = document.getElementById('certificate-viewer-status');
+    const originalFooter = document.getElementById('certificate-original-footer');
+    const originalPdf = document.getElementById('certificate-original-pdf');
     let opener = null;
 
     image.addEventListener('load', () => {
@@ -63,13 +81,18 @@ document.addEventListener('DOMContentLoaded', () => {
             opener = link;
             const heading = link.closest('.certificate-card')?.querySelector('h3');
             title.textContent = heading?.textContent.trim() || 'Certificate';
-            image.alt = 'Original image: ' + title.textContent;
+            const preview = link.dataset.certificatePreview;
+            const isPdf = Boolean(preview);
+            originalFooter.hidden = !isPdf;
+            viewer.classList.toggle('has-pdf', isPdf);
+            if (isPdf) originalPdf.href = link.href;
+            image.alt = (isPdf ? 'Full-page PDF preview: ' : 'Original image: ') + title.textContent;
             image.hidden = true;
-            status.textContent = 'Loading original image…';
+            status.textContent = isPdf ? 'Loading certificate preview…' : 'Loading original image…';
             status.hidden = false;
             viewer.showModal();
             document.documentElement.classList.add('certificate-dialog-open');
-            image.src = link.href;
+            image.src = preview ? new URL(preview, document.baseURI).href : link.href;
         });
     });
 
@@ -81,6 +104,9 @@ document.addEventListener('DOMContentLoaded', () => {
         document.documentElement.classList.remove('certificate-dialog-open');
         image.hidden = true;
         image.removeAttribute('src');
+        originalFooter.hidden = true;
+        originalPdf.removeAttribute('href');
+        viewer.classList.remove('has-pdf');
         status.hidden = true;
         opener?.focus({preventScroll: true});
         opener = null;

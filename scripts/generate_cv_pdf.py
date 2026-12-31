@@ -106,7 +106,7 @@ def build():
                 content.extend(Paragraph(inline(li), styles["bullet"], bulletText="•")
                                for li in el if li.tag == "li")
         if content:
-            story.append(KeepTogether([divider(), *content]))
+            story.append(KeepTogether(content if section.get("id") == "cv-training" else [divider(), *content]))
     pdf = SimpleDocTemplate(str(OUTPUT), pagesize=A4,
         leftMargin=margin, rightMargin=margin, topMargin=14*mm, bottomMargin=14*mm,
         title="Md. Rahadul Islam | CV, Research & Education",
